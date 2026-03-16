@@ -3,4 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="yellow">#FEC401</color>
+    <color name="DarkGreen">#15803D</color>
+    <color name="Green">#BBF7D0</color>
+    <color name="LightGreen">#DCFCE7</color>
 </resources>

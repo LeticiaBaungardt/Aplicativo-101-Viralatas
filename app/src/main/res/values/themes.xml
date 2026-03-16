@@ -1,9 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.App101viralatas" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <!-- Tema principal do app -->
+    <style name="Theme.App101Viralatas" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/white</item>
     </style>
 
-    <style name="Theme.App101viralatas" parent="Base.Theme.App101viralatas" />
+    <!-- Tema da Splash -->
+    <style name="Theme.App101Viralatas.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/yellow</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/logo_101viralatas_sem_fundo</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/yellow</item>
+        <item name="postSplashScreenTheme">@style/Theme.App101Viralatas</item>
+    </style>
+
 </resources>
