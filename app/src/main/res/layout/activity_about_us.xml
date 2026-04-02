@@ -7,4 +7,10 @@
     android:layout_height="match_parent"
     tools:context=".AboutUsActivity">
 
+    <include layout="@layout/layout_header"/>
+
+
+
+    <include layout="@layout/layout_bottom_navigation"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

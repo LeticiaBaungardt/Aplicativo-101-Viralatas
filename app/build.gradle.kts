@@ -45,4 +45,5 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     implementation(libs.core.splashscreen)
     implementation(libs.material.v1110)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
 }

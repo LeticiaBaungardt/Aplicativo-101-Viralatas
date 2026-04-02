@@ -1,10 +1,765 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/splash"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".AdoptionActivity">
+
+    <include layout="@layout/layout_header"/>
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- FILTROS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_vertical"
+                android:padding="8dp">
+
+                <!-- DOGS -->
+                <LinearLayout
+                    android:id="@+id/filterDogs"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:background="@drawable/bg_filter_unselected"
+                    android:padding="8dp"
+                    android:layout_marginEnd="20dp"
+                    android:onClick="selectDogs">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_cachorro"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Dogs"
+                        android:textColor="@color/black"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- CATS -->
+                <LinearLayout
+                    android:id="@+id/filterCats"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:background="@drawable/bg_filter_unselected"
+                    android:padding="8dp"
+                    android:layout_marginEnd="20dp"
+                    android:onClick="selectCats">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_gato"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Cats"
+                        android:textColor="@color/black"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- SIZE -->
+                <LinearLayout
+                    android:id="@+id/filterSize"
+                    android:layout_width="wrap_content"
+                    android:layout_height="45dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:background="@drawable/bg_filter_unselected"
+                    android:padding="10dp"
+                    android:onClick="openSizeMenu">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Size"
+                        android:textColor="@color/black"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="4dp"
+                        android:src="@drawable/ic_seta_baixo"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- GRID -->
+            <GridLayout
+                android:id="@+id/gridPets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:rowCount="4"
+                android:useDefaultMargins="true">
+
+                <!-- CARD TEMPLATE (8x) -->
+
+                <!-- CARD 1 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="280dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_adoption"
+                    android:clipToOutline="true"
+                    android:tag="dog_large"
+                    android:onClick="openPetDetail"
+                    android:layout_margin="8dp">
+
+                    <!-- IMAGEM COLADA -->
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/adote_dog01"/>
+
+                    <!-- CONTEÚDO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <!-- NOME + SEXO -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Buddy"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"/>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_male"
+                                android:layout_alignParentEnd="true"/>
+                        </RelativeLayout>
+
+                        <!-- BADGES -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="6dp">
+
+                            <!-- IDADE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="8 MESES"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_card_amarelo_claro"
+                                android:layout_marginEnd="6dp"/>
+
+                            <!-- PORTE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="GRANDE"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_cards_cinza_claro"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- CARD 2 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="280dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_adoption"
+                    android:clipToOutline="true"
+                    android:tag="cat_small"
+                    android:onClick="openPetDetail"
+                    android:layout_margin="8dp">
+
+                    <!-- IMAGEM COLADA -->
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/adote_cat01"/>
+
+                    <!-- CONTEÚDO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <!-- NOME + SEXO -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Bella"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"/>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_female"
+                                android:layout_alignParentEnd="true"/>
+                        </RelativeLayout>
+
+                        <!-- BADGES -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="6dp">
+
+                            <!-- IDADE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="3 ANOS"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_card_amarelo_claro"
+                                android:layout_marginEnd="6dp"/>
+
+                            <!-- PORTE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="PEQUENA"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_cards_cinza_claro"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- CARD 3 -->
+                <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="280dp"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_adoption"
+                android:clipToOutline="true"
+                android:tag="dog_small"
+                android:onClick="openPetDetail"
+                android:layout_margin="8dp">
+
+                <!-- IMAGEM COLADA -->
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/adote_dog02"/>
+
+                <!-- CONTEÚDO -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <!-- NOME + SEXO -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lunna"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black"/>
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_female"
+                            android:layout_alignParentEnd="true"/>
+                    </RelativeLayout>
+
+                    <!-- BADGES -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="6dp">
+
+                        <!-- IDADE -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="2 ANOS"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:padding="6dp"
+                            android:background="@drawable/bg_card_amarelo_claro"
+                            android:layout_marginEnd="6dp"/>
+
+                        <!-- PORTE -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="PEQUENO"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:padding="6dp"
+                            android:background="@drawable/bg_cards_cinza_claro"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+                <!-- CARD 4 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="280dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_adoption"
+                    android:clipToOutline="true"
+                    android:tag="cat_medium"
+                    android:onClick="openPetDetail"
+                    android:layout_margin="8dp">
+
+                    <!-- IMAGEM COLADA -->
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/adote_cat02"/>
+
+                    <!-- CONTEÚDO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <!-- NOME + SEXO -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Mia"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"/>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_female"
+                                android:layout_alignParentEnd="true"/>
+                        </RelativeLayout>
+
+                        <!-- BADGES -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="6dp">
+
+                            <!-- IDADE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1 ANO"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_card_amarelo_claro"
+                                android:layout_marginEnd="6dp"/>
+
+                            <!-- PORTE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="MÉDIO"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_cards_cinza_claro"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- CARD 5 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="280dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_adoption"
+                    android:clipToOutline="true"
+                    android:tag="cat_medium"
+                    android:onClick="openPetDetail"
+                    android:layout_margin="8dp">
+
+                    <!-- IMAGEM COLADA -->
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/adote_cat03"/>
+
+                    <!-- CONTEÚDO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <!-- NOME + SEXO -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rocky"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"/>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_male"
+                                android:layout_alignParentEnd="true"/>
+                        </RelativeLayout>
+
+                        <!-- BADGES -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="6dp">
+
+                            <!-- IDADE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="2 ANOS"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_card_amarelo_claro"
+                                android:layout_marginEnd="6dp"/>
+
+                            <!-- PORTE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="MÉDIO"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_cards_cinza_claro"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- CARD 6 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="280dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_adoption"
+                    android:clipToOutline="true"
+                    android:tag="cat_medium"
+                    android:onClick="openPetDetail"
+                    android:layout_margin="8dp">
+
+                    <!-- IMAGEM COLADA -->
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/adote_cat04"/>
+
+                    <!-- CONTEÚDO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <!-- NOME + SEXO -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Nina"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"/>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_female"
+                                android:layout_alignParentEnd="true"/>
+                        </RelativeLayout>
+
+                        <!-- BADGES -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="6dp">
+
+                            <!-- IDADE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="4 ANOS"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_card_amarelo_claro"
+                                android:layout_marginEnd="6dp"/>
+
+                            <!-- PORTE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="MÉDIO"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_cards_cinza_claro"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- CARD 7 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="280dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_adoption"
+                    android:clipToOutline="true"
+                    android:tag="dog_small"
+                    android:onClick="openPetDetail"
+                    android:layout_margin="8dp">
+
+                    <!-- IMAGEM COLADA -->
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/adote_dog03"/>
+
+                    <!-- CONTEÚDO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <!-- NOME + SEXO -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Amora"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"/>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_female"
+                                android:layout_alignParentEnd="true"/>
+                        </RelativeLayout>
+
+                        <!-- BADGES -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="6dp">
+
+                            <!-- IDADE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="9 ANOS"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_card_amarelo_claro"
+                                android:layout_marginEnd="6dp"/>
+
+                            <!-- PORTE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="PEQUENO"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_cards_cinza_claro"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- CARD 8 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="280dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_adoption"
+                    android:clipToOutline="true"
+                    android:tag="dog_large"
+                    android:onClick="openPetDetail"
+                    android:layout_margin="8dp">
+
+                    <!-- IMAGEM COLADA -->
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/adote_dog04"/>
+
+                    <!-- CONTEÚDO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <!-- NOME + SEXO -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Thor"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"/>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_male"
+                                android:layout_alignParentEnd="true"/>
+                        </RelativeLayout>
+
+                        <!-- BADGES -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="6dp">
+
+                            <!-- IDADE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="3 ANOS"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_card_amarelo_claro"
+                                android:layout_marginEnd="6dp"/>
+
+                            <!-- PORTE -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="GRANDE"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_cards_cinza_claro"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </GridLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+
+    <include layout="@layout/layout_bottom_navigation"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
