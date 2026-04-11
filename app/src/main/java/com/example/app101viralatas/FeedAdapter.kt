@@ -30,12 +30,18 @@ class FeedAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
+        val imagem = imagens[position]
+        val link = links[position]
+
+        Glide.with(context).clear(holder.imgPost)
+
         Glide.with(context)
-            .load(imagens[position])
+            .load(imagem)
+            .centerCrop()
             .into(holder.imgPost)
 
         holder.imgPost.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(links[position]))
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link))
             context.startActivity(intent)
         }
     }

@@ -3,23 +3,37 @@ package com.example.app101viralatas
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.GridLayout
-import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class AdoptionActivity : AppCompatActivity() {
 
     lateinit var filterDogs: View
     lateinit var filterCats: View
 
+    lateinit var recyclerPets: RecyclerView
+    lateinit var adapter: PetAdapter
+
     var selectedType: String? = null
     var selectedSize: String = "all"
+
+    //LISTA COMPLETA DE PETS
+    val allPets = listOf(
+        Pet("Buddy", R.drawable.adote_dog01, "dog", "large"),
+        Pet("Bella", R.drawable.adote_cat01, "cat", "small"),
+        Pet("Lunna", R.drawable.adote_dog02, "dog", "small"),
+        Pet("Mia", R.drawable.adote_cat02, "cat", "medium"),
+        Pet("Rocky", R.drawable.adote_cat03, "cat", "medium"),
+        Pet("Nina", R.drawable.adote_cat04, "cat", "medium"),
+        Pet("Amora", R.drawable.adote_dog03, "dog", "small"),
+        Pet("Thor", R.drawable.adote_dog04, "dog", "large")
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,7 +49,7 @@ class AdoptionActivity : AppCompatActivity() {
         val titulo = findViewById<TextView>(R.id.titulo_header)
         titulo.text = "Adoção"
 
-        // REFERÊNCIAS DOS FILTROS
+        // FILTROS
         filterDogs = findViewById(R.id.filterDogs)
         filterCats = findViewById(R.id.filterCats)
 
@@ -43,6 +57,13 @@ class AdoptionActivity : AppCompatActivity() {
         filterCats.setBackgroundResource(R.drawable.bg_filter_unselected)
 
         selectedType = null
+
+        // RECYCLER VIEW
+        recyclerPets = findViewById(R.id.recyclerPets)
+
+
+        recyclerPets.layoutManager = GridLayoutManager(this, 2)
+        recyclerPets.adapter = adapter
 
         // BOTTOM NAV
         val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottomNav)
@@ -76,10 +97,9 @@ class AdoptionActivity : AppCompatActivity() {
         }
     }
 
-
+    // FILTRO DOGS
     fun selectDogs(view: View) {
         if (selectedType == "dog") {
-            // desmarcar
             selectedType = null
             filterDogs.setBackgroundResource(R.drawable.bg_filter_unselected)
         } else {
@@ -91,20 +111,21 @@ class AdoptionActivity : AppCompatActivity() {
         applyFilters()
     }
 
+    // FILTRO CATS
     fun selectCats(view: View) {
         if (selectedType == "cat") {
             selectedType = null
             filterCats.setBackgroundResource(R.drawable.bg_filter_unselected)
         } else {
             selectedType = "cat"
-            filterCats.setBackgroundResource(R.drawable.bg_filter_unselected)
-            filterDogs.setBackgroundResource(R.drawable.bg_filter_unselected)
             filterCats.setBackgroundResource(R.drawable.bg_filter_selected)
+            filterDogs.setBackgroundResource(R.drawable.bg_filter_unselected)
         }
 
         applyFilters()
     }
 
+    // FILTRO TAMANHO
     fun openSizeMenu(view: View) {
         val popup = PopupMenu(this, view)
 
@@ -128,33 +149,21 @@ class AdoptionActivity : AppCompatActivity() {
         popup.show()
     }
 
+    // FILTRO PRINCIPAL
     fun applyFilters() {
-        val grid = findViewById<GridLayout>(R.id.gridPets)
 
-        for (i in 0 until grid.childCount) {
-            val card = grid.getChildAt(i)
-            val tag = card.tag.toString() // ex: "dog_medium"
+        val filteredList = allPets.filter { pet ->
 
             val matchesType =
-                selectedType == null || tag.contains(selectedType!!)
+                selectedType == null || pet.type == selectedType
 
             val matchesSize =
-                selectedSize == "all" || tag.contains(selectedSize)
+                selectedSize == "all" || pet.size == selectedSize
 
-            if (matchesType && matchesSize) {
-                card.visibility = View.VISIBLE
-            } else {
-                card.visibility = View.GONE
-            }
+            matchesType && matchesSize
         }
 
-        grid.requestLayout()
+        adapter.updateList(filteredList)
     }
-
-    fun openPetDetail(view: View) {
-        val intent = Intent(this, PetProfileActivity::class.java)
-        startActivity(intent)
-    }
-
 
 }

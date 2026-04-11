@@ -25,6 +25,7 @@ class HomeActivity : AppCompatActivity() {
 
         val recycler = findViewById<RecyclerView>(R.id.recyclerFeed)
         recycler.layoutManager = GridLayoutManager(this, 3)
+        recycler.setHasFixedSize(true)
 
         val imagens = listOf(
             R.drawable.feed_insta_01,

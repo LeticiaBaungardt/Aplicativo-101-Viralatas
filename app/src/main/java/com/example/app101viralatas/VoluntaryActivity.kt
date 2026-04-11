@@ -1,7 +1,12 @@
 package com.example.app101viralatas
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -60,5 +65,56 @@ class VoluntaryActivity : AppCompatActivity() {
                 else -> false
             }
         }
+
+        val spinner = findViewById<Spinner>(R.id.spinnerAtividade)
+
+        val opcoes = arrayOf(
+            "Selecione uma atividade",
+            "Banho",
+            "Passeio",
+            "Cuidados",
+            "Veterinário"
+        )
+
+        val adapter = object : ArrayAdapter<String>(
+            this,
+            android.R.layout.simple_spinner_item,
+            opcoes
+        ) {
+
+            override fun isEnabled(position: Int): Boolean {
+                return position != 0
+            }
+
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getView(position, convertView, parent) as TextView
+
+                if (position == 0) {
+                    view.setTextColor(Color.parseColor("#6B7280")) // cinza claro
+                } else {
+                    view.setTextColor(Color.parseColor("#1D2939")) // texto normal
+                }
+
+                return view
+            }
+
+            override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getDropDownView(position, convertView, parent) as TextView
+
+                if (position == 0) {
+                    view.setTextColor(Color.parseColor("#98A2B3"))
+                } else {
+                    view.setTextColor(Color.parseColor("#000000"))
+                }
+
+                return view
+            }
+        }
+
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinner.adapter = adapter
+        spinner.setSelection(0)
+
+
     }
 }

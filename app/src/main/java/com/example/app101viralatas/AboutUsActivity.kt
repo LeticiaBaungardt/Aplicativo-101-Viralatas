@@ -1,7 +1,9 @@
 package com.example.app101viralatas
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -59,6 +61,25 @@ class AboutUsActivity : AppCompatActivity() {
 
                 else -> false
             }
+        }
+
+        val insta = findViewById<ImageView>(R.id.instagram)
+        val face = findViewById<ImageView>(R.id.facebook)
+        val whats = findViewById<ImageView>(R.id.whatsapp)
+
+        insta.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.instagram.com/101viralatas"))
+            startActivity(intent)
+        }
+
+        face.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.facebook.com/ONG101viralatas/"))
+            startActivity(intent)
+        }
+
+        whats.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/5551991251609"))
+            startActivity(intent)
         }
 
 
